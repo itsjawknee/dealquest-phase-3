@@ -21,20 +21,21 @@ dealquest-phase-3/
 
 ## Try it in 30 seconds
 
+Any static server works. Pick one:
+
 ```bash
-python3 -m http.server 8000
-# or
-npx serve .
+python3 -m http.server          # serves on :8000
+npx serve .                     # serves on :3000
 ```
 
-Then:
+Then open the URL it prints and append any of these paths:
 
-| URL                                                                                | What you'll see                                  |
-|------------------------------------------------------------------------------------|--------------------------------------------------|
-| `http://localhost:8000/`                                                           | Role page + CTA                                  |
-| `http://localhost:8000/?apply=true`                                                | Jumps straight into the quest                    |
-| `http://localhost:8000/?apply=true&linkedin=…&archetype=dolphin&score=84200`       | Quest with Phase 2 carry-over banner             |
-| `http://localhost:8000/?embed=true`                                                | Iframe-ready: no nav, no footer, quest only      |
+| Path                                                       | What you'll see                                  |
+|------------------------------------------------------------|--------------------------------------------------|
+| `/`                                                        | Role page + CTA                                  |
+| `/?apply=true`                                             | Jumps straight into the quest                    |
+| `/?apply=true&linkedin=…&archetype=dolphin&score=84200`    | Quest with Phase 2 carry-over banner             |
+| `/?embed=true`                                             | Iframe-ready: no nav, no footer, quest only      |
 
 ## How it ships to candidates
 
