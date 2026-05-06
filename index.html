@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DealQuest Phase 3 — Path Ventures Principal / Platform Builder</title>
+  <meta name="description" content="The full Path Ventures Principal / Platform Builder application quest. Phase 3 of DealQuest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-green: #39FF14;
+      --neon-pink: #FF2D95;
+      --neon-blue: #00D4FF;
+      --neon-yellow: #FFE600;
+      --neon-purple: #BF40FF;
+      --neon-orange: #FF6B2B;
+      --dark-bg: #0A0A0F;
+      --dark-card: #12121A;
+      --dark-card-2: #18182A;
+      --dark-border: #1E1E2E;
+      --text-primary: #E8E8F0;
+      --text-secondary: #8888A0;
+      --text-tertiary: #5A5A70;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .pixel-font { font-family: 'Press Start 2P', monospace; }
+
+    /* Scanline overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ======== NAV ======== */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--dark-border);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.7rem;
+      color: var(--neon-green);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo .phase {
+      color: var(--neon-pink);
+      margin-left: 0.5rem;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.2rem;
+      background: var(--neon-green);
+      color: #000;
+      border: none;
+      border-radius: 3px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-cta:hover {
+      background: #fff;
+      box-shadow: 0 0 16px rgba(57,255,20,0.3);
+    }
+
+    /* ======== HERO ======== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(191,64,255,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(0,212,255,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(57,255,20,0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.1rem;
+      border: 1px solid var(--neon-pink);
+      border-radius: 2px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--neon-pink);
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge::before {
+      content: '▶';
+      animation: blink 1s infinite;
+    }
+
+    .hero-prelude {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(0.5rem, 1.4vw, 0.7rem);
+      color: var(--neon-blue);
+      letter-spacing: 0.2em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1.8rem, 5.5vw, 4rem);
+      line-height: 1.3;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 .l1 {
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .hero h1 .l2 {
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    .hero-quest-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(0.5rem, 1.5vw, 0.72rem);
+      color: var(--neon-yellow);
+      letter-spacing: 0.12em;
+      line-height: 1.6;
+      padding: 0.55rem 1.2rem;
+      border: 1px solid rgba(255,230,0,0.35);
+      border-radius: 3px;
+      background: rgba(255,230,0,0.05);
+      display: inline-block;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 640px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .hero-sub strong { color: var(--text-primary); }
+
+    /* Stat chips row */
+    .stat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      max-width: 720px;
+    }
+
+    .stat-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+      padding: 0.7rem 1rem;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 4px;
+      min-width: 140px;
+      text-align: left;
+    }
+
+    .stat-chip-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.42rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.1em;
+    }
+
+    .stat-chip-value {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-chip:nth-child(1) .stat-chip-value { color: var(--neon-green); }
+    .stat-chip:nth-child(2) .stat-chip-value { color: var(--neon-blue); }
+    .stat-chip:nth-child(3) .stat-chip-value { color: var(--neon-purple); }
+    .stat-chip:nth-child(4) .stat-chip-value { color: var(--neon-yellow); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1.1rem 2.5rem;
+      background: var(--neon-green);
+      color: #000;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(0.65rem, 1.6vw, 0.85rem);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 24px rgba(57,255,20,0.25);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .btn-primary:hover {
+      background: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 0 36px rgba(57,255,20,0.45);
+    }
+
+    .btn-primary:active { transform: translateY(-1px); }
+
+    .hero-cta-sub {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.45rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+      margin-top: 0.75rem;
+    }
+
+    /* ======== SECTION SCAFFOLD ======== */
+    .section {
+      padding: 5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-narrow { max-width: 900px; }
+
+    .section-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      color: var(--neon-pink);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section h2 {
+      font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .section .lead {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      line-height: 1.7;
+    }
+
+    .section .lead strong { color: var(--text-primary); }
+
+    /* ======== MISSION BRIEF ======== */
+    .mission-brief {
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.75rem;
+    }
+
+    .mission-pillar {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 6px;
+      padding: 2rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-pillar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+
+    .mission-pillar.investor::before { background: var(--neon-green); }
+    .mission-pillar.builder::before { background: var(--neon-blue); }
+
+    .pillar-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .mission-pillar.investor .pillar-tag { color: var(--neon-green); }
+    .mission-pillar.builder .pillar-tag { color: var(--neon-blue); }
+
+    .mission-pillar h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      line-height: 1.3;
+    }
+
+    .mission-pillar p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-size: 0.98rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .pillar-list li {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    .pillar-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+    }
+
+    .mission-pillar.investor .pillar-list li::before { color: var(--neon-green); }
+    .mission-pillar.builder .pillar-list li::before { color: var(--neon-blue); }
+
+    .mission-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      color: var(--neon-yellow);
+      letter-spacing: 0.12em;
+      margin-top: 2.5rem;
+      text-align: center;
+      padding: 0.75rem 1rem;
+      border: 1px dashed rgba(255,230,0,0.3);
+      border-radius: 4px;
+      background: rgba(255,230,0,0.04);
+    }
+
+    /* ======== REQUIRED SKILLS ======== */
+    .required-skills {
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.75rem;
+    }
+
+    .skill-tile {
+      padding: 1.5rem 1.25rem;
+      border-radius: 6px;
+      position: relative;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .skill-tile:hover {
+      transform: translateY(-2px);
+    }
+
+    .skill-color-1 { background: rgba(57,255,20,0.05); border: 1px solid rgba(57,255,20,0.2); }
+    .skill-color-1 .skill-icon { color: var(--neon-green); }
+    .skill-color-1:hover { border-color: var(--neon-green); box-shadow: 0 0 16px rgba(57,255,20,0.15); }
+
+    .skill-color-2 { background: rgba(0,212,255,0.05); border: 1px solid rgba(0,212,255,0.2); }
+    .skill-color-2 .skill-icon { color: var(--neon-blue); }
+    .skill-color-2:hover { border-color: var(--neon-blue); box-shadow: 0 0 16px rgba(0,212,255,0.15); }
+
+    .skill-color-3 { background: rgba(255,45,149,0.05); border: 1px solid rgba(255,45,149,0.2); }
+    .skill-color-3 .skill-icon { color: var(--neon-pink); }
+    .skill-color-3:hover { border-color: var(--neon-pink); box-shadow: 0 0 16px rgba(255,45,149,0.15); }
+
+    .skill-color-4 { background: rgba(191,64,255,0.05); border: 1px solid rgba(191,64,255,0.2); }
+    .skill-color-4 .skill-icon { color: var(--neon-purple); }
+    .skill-color-4:hover { border-color: var(--neon-purple); box-shadow: 0 0 16px rgba(191,64,255,0.15); }
+
+    .skill-color-5 { background: rgba(255,230,0,0.05); border: 1px solid rgba(255,230,0,0.2); }
+    .skill-color-5 .skill-icon { color: var(--neon-yellow); }
+    .skill-color-5:hover { border-color: var(--neon-yellow); box-shadow: 0 0 16px rgba(255,230,0,0.15); }
+
+    .skill-color-6 { background: rgba(255,107,43,0.05); border: 1px solid rgba(255,107,43,0.2); }
+    .skill-color-6 .skill-icon { color: var(--neon-orange); }
+    .skill-color-6:hover { border-color: var(--neon-orange); box-shadow: 0 0 16px rgba(255,107,43,0.15); }
+
+    .skill-icon {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .skill-tile h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .skill-tile p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ======== BONUS XP ======== */
+    .bonus-xp {
+      border-top: 1px solid var(--dark-border);
+      background: rgba(255,230,0,0.015);
+    }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .bonus-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 4px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .bonus-tile:hover {
+      border-color: var(--neon-yellow);
+      background: rgba(255,230,0,0.04);
+    }
+
+    .bonus-points {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      color: var(--neon-yellow);
+      flex-shrink: 0;
+      padding-top: 0.15rem;
+      letter-spacing: 0.05em;
+    }
+
+    .bonus-text {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .bonus-text strong { color: var(--neon-yellow); font-weight: 600; }
+
+    /* ======== QUEST OBJECTIVES ======== */
+    .quest-objectives {
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .objectives-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .objectives-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.95rem 1.25rem;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 4px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .objectives-list li:hover {
+      border-color: var(--neon-green);
+      background: rgba(57,255,20,0.03);
+    }
+
+    .obj-check {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.7rem;
+      color: var(--neon-green);
+      flex-shrink: 0;
+      padding-top: 0.1rem;
+    }
+
+    .obj-text {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    /* ======== REWARDS ======== */
+    .rewards {
+      border-top: 1px solid var(--dark-border);
+      background: linear-gradient(180deg, transparent 0%, rgba(57,255,20,0.025) 100%);
+    }
+
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .reward-card {
+      padding: 1.5rem;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 6px;
+    }
+
+    .reward-card.featured {
+      border-color: var(--neon-green);
+      background: rgba(57,255,20,0.04);
+      grid-column: span 2;
+    }
+
+    .reward-icon {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      color: var(--neon-green);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .reward-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .reward-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .reward-card.featured h3 {
+      font-size: 1.4rem;
+      color: var(--neon-green);
+    }
+
+    /* ======== APPLICATION TEASER ======== */
+    .app-teaser {
+      border-top: 1px solid var(--dark-border);
+      text-align: center;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+      position: relative;
+    }
+
+    .app-teaser::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(57,255,20,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .app-teaser > * { position: relative; z-index: 1; }
+
+    .teaser-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      color: var(--neon-yellow);
+      letter-spacing: 0.2em;
+      margin-bottom: 1.25rem;
+      animation: blink 1.5s infinite;
+    }
+
+    .app-teaser h2 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1.2rem, 3vw, 1.9rem);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+
+    .app-teaser h2 .highlight {
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .app-teaser .lead {
+      margin: 0 auto 2.5rem;
+    }
+
+    .quest-preview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      max-width: 880px;
+      margin: 0 auto 3rem;
+    }
+
+    .quest-step {
+      padding: 1.25rem 1rem;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .quest-step-num {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      color: var(--neon-blue);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+    }
+
+    .quest-step h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .quest-step p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ======== FOOTER ======== */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--dark-border);
+      background: var(--dark-bg);
+    }
+
+    footer .logo {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.75rem;
+      color: var(--neon-green);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    footer a {
+      color: var(--neon-blue);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* ======== APPLICATION QUEST (Section B) ======== */
+    .quest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--dark-bg);
+      z-index: 200;
+      overflow-y: auto;
+      flex-direction: column;
+    }
+
+    .quest-overlay.active { display: flex; }
+
+    .quest-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      background: var(--dark-card);
+      border-bottom: 1px solid var(--dark-border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .quest-hud-left {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      color: var(--neon-green);
+      letter-spacing: 0.1em;
+    }
+
+    .quest-hud-center {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      color: var(--neon-yellow);
+      letter-spacing: 0.15em;
+    }
+
+    .quest-hud-right {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid var(--dark-border);
+      border-radius: 3px;
+      background: transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .quest-hud-right:hover {
+      color: var(--neon-pink);
+      border-color: var(--neon-pink);
+    }
+
+    .quest-progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: var(--dark-border);
+      overflow: hidden;
+    }
+
+    .quest-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+      width: 0%;
+      transition: width 0.4s ease;
+      box-shadow: 0 0 8px rgba(57,255,20,0.4);
+    }
+
+    .quest-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .quest-step-container {
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .quest-step-card {
+      display: none;
+      background: var(--dark-card);
+      border: 2px solid var(--dark-border);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 0 60px rgba(0,212,255,0.06);
+    }
+
+    .quest-step-card.active { display: block; }
+
+    .step-counter {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      color: var(--neon-blue);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-prompt {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      color: var(--text-primary);
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .step-helper {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+    }
+
+    .step-helper strong { color: var(--text-primary); }
+
+    .quest-input,
+    .quest-textarea {
+      width: 100%;
+      padding: 1rem 1.15rem;
+      background: var(--dark-bg);
+      border: 2px solid var(--dark-border);
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+      resize: vertical;
+    }
+
+    .quest-input:focus,
+    .quest-textarea:focus {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 12px rgba(57,255,20,0.15);
+    }
+
+    .quest-input.input-error,
+    .quest-textarea.input-error {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 12px rgba(255,45,149,0.15);
+    }
+
+    .quest-textarea {
+      min-height: 180px;
+      line-height: 1.6;
+    }
+
+    .input-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.4rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.08em;
+    }
+
+    .input-error-msg {
+      color: var(--neon-pink);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.45rem;
+      letter-spacing: 0.08em;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    .input-error-msg.visible { display: block; }
+
+    .quest-button-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-back,
+    .btn-next,
+    .btn-submit {
+      padding: 0.95rem 1.75rem;
+      border: 2px solid;
+      border-radius: 4px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.65rem;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: all 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-back {
+      background: transparent;
+      border-color: var(--dark-border);
+      color: var(--text-secondary);
+    }
+
+    .btn-back:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      transform: translateX(-3px);
+    }
+
+    .btn-back:disabled,
+    .btn-back[disabled] {
+      opacity: 0.3;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-next {
+      background: var(--neon-green);
+      border-color: var(--neon-green);
+      color: #000;
+      box-shadow: 0 0 16px rgba(57,255,20,0.2);
+    }
+
+    .btn-next:hover {
+      background: #fff;
+      border-color: #fff;
+      transform: translateX(3px);
+      box-shadow: 0 0 24px rgba(57,255,20,0.4);
+    }
+
+    .btn-submit {
+      background: var(--neon-yellow);
+      border-color: var(--neon-yellow);
+      color: #000;
+      box-shadow: 0 0 24px rgba(255,230,0,0.3);
+      animation: submitPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes submitPulse {
+      0%, 100% { box-shadow: 0 0 24px rgba(255,230,0,0.3); }
+      50% { box-shadow: 0 0 40px rgba(255,230,0,0.6); }
+    }
+
+    .btn-submit:hover {
+      background: #fff;
+      border-color: #fff;
+      transform: translateX(3px) scale(1.03);
+    }
+
+    .key-hint {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.4rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.1em;
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+
+    /* Phase 2 carry-over banner */
+    .carryover-banner {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: rgba(0,212,255,0.06);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .carryover-banner.visible { display: flex; }
+
+    .carryover-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.45rem;
+      color: var(--neon-blue);
+      letter-spacing: 0.1em;
+      flex-shrink: 0;
+    }
+
+    /* ======== COMPLETE SCREEN ======== */
+    .quest-complete {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      width: 100%;
+    }
+
+    .quest-complete.active { display: flex; }
+
+    .complete-badge {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      color: var(--neon-green);
+      letter-spacing: 0.25em;
+      margin-bottom: 1.25rem;
+    }
+
+    .complete-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      line-height: 1.3;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(90deg, var(--neon-yellow), var(--neon-green), var(--neon-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: titleGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { filter: drop-shadow(0 0 16px rgba(57,255,20,0.4)); }
+      50% { filter: drop-shadow(0 0 32px rgba(57,255,20,0.7)); }
+    }
+
+    .complete-sub {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+
+    .scorecard {
+      width: 100%;
+      background: var(--dark-card);
+      border: 2px solid var(--neon-green);
+      border-radius: 8px;
+      padding: 1.75rem;
+      text-align: left;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 32px rgba(57,255,20,0.1);
+    }
+
+    .scorecard-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      color: var(--neon-green);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed rgba(57,255,20,0.2);
+    }
+
+    .scorecard-item {
+      margin-bottom: 1.25rem;
+    }
+
+    .scorecard-item:last-child { margin-bottom: 0; }
+
+    .scorecard-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.45rem;
+      color: var(--neon-blue);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .scorecard-value {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .scorecard-value a {
+      color: var(--neon-blue);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .scorecard-value a:hover { text-decoration: underline; }
+
+    .demo-note {
+      padding: 0.85rem 1rem;
+      background: rgba(255,230,0,0.06);
+      border: 1px solid rgba(255,230,0,0.25);
+      border-radius: 4px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.42rem;
+      color: var(--neon-yellow);
+      line-height: 1.8;
+      letter-spacing: 0.06em;
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .complete-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-restart {
+      padding: 0.85rem 1.5rem;
+      background: transparent;
+      border: 2px solid var(--neon-blue);
+      color: var(--neon-blue);
+      border-radius: 4px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: all 0.2s;
+    }
+
+    .btn-restart:hover {
+      background: var(--neon-blue);
+      color: #000;
+    }
+
+    /* Confetti pixels */
+    .confetti-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 1px;
+    }
+
+    @keyframes confetti-rise-1 {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-160px) scale(0.3); opacity: 0; }
+    }
+    @keyframes confetti-rise-2 {
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-200px) scale(0.2) rotate(60deg); opacity: 0; }
+    }
+    @keyframes confetti-rise-3 {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-180px) scale(0.4) rotate(-45deg); opacity: 0; }
+    }
+
+    /* ======== EMBED MODE ========
+       Trigger with ?embed=true. Hides the host page chrome so the quest
+       can be iframed cleanly into another site.
+    */
+    body.embed-mode .site-nav,
+    body.embed-mode #role-page,
+    body.embed-mode footer,
+    body.embed-mode .quest-hud-right {
+      display: none !important;
+    }
+
+    body.embed-mode {
+      background: transparent;
+    }
+
+    body.embed-mode .quest-overlay {
+      position: static;
+      min-height: 100vh;
+    }
+
+    /* ======== MOBILE ======== */
+    @media (max-width: 768px) {
+      .mission-grid,
+      .skills-grid,
+      .bonus-grid,
+      .rewards-grid,
+      .quest-preview {
+        grid-template-columns: 1fr;
+      }
+
+      .reward-card.featured { grid-column: span 1; }
+
+      .stat-chip { min-width: 120px; }
+
+      .quest-step-card { padding: 1.75rem 1.25rem; }
+
+      .quest-button-row { flex-direction: column-reverse; gap: 0.75rem; }
+      .btn-back, .btn-next, .btn-submit { width: 100%; justify-content: center; }
+
+      .hero { padding: 5rem 1.25rem 3rem; }
+      .section { padding: 4rem 1.25rem; }
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quest-hud {
+        padding: 0.75rem 1rem;
+      }
+
+      .quest-hud-center { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================== -->
+<!-- NAV                                            -->
+<!-- ============================================== -->
+<nav class="site-nav">
+  <a href="#top" class="nav-logo">DEALQUEST<span class="phase">/ PHASE 3</span></a>
+  <button class="nav-cta" onclick="startQuest()">▶ BEGIN APPLICATION</button>
+</nav>
+
+<!-- ============================================== -->
+<!-- SECTION A: ROLE PAGE                           -->
+<!-- ============================================== -->
+<main id="role-page">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-badge">PHASE 3 · NOW LIVE</div>
+    <div class="hero-prelude">YOU'VE CLEARED THE WARM-UP. ONE LEVEL LEFT.</div>
+    <h1>
+      <span class="l1">PRINCIPAL /</span>
+      <span class="l2">PLATFORM BUILDER</span>
+    </h1>
+    <div class="hero-quest-label">PATH VENTURES · FINAL APPLICATION QUEST</div>
+    <p class="hero-sub">
+      Path is hiring a <strong>Principal / Platform Builder</strong> to help build a modern venture firm: small team, high impact, founder-first, LP-aligned, and system-enabled. Part investor, part operator, part product thinker.
+    </p>
+
+    <div class="stat-chips">
+      <div class="stat-chip">
+        <span class="stat-chip-label">LOCATION</span>
+        <span class="stat-chip-value">SF / BAY AREA</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-chip-label">TYPE</span>
+        <span class="stat-chip-value">FULL-TIME</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-chip-label">EXPERIENCE</span>
+        <span class="stat-chip-value">3-10 YRS</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-chip-label">COMPENSATION</span>
+        <span class="stat-chip-value">BASE + UPSIDE</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startQuest()">INSERT COIN TO BEGIN APPLICATION ▶</button>
+    <span class="hero-cta-sub">4-PART QUEST · ~10 MINUTES</span>
+  </section>
+
+  <!-- MISSION BRIEF -->
+  <section class="section section-narrow mission-brief">
+    <div class="section-tag">// MISSION BRIEF</div>
+    <h2>Sourcing, diligence, and the venture OS.</h2>
+    <p class="lead">
+      You'll help <strong>find great founders</strong>, evaluate companies, improve Path's internal operating system, and build lightweight tools that make the firm faster, smarter, and more useful.
+    </p>
+
+    <div class="mission-grid">
+      <div class="mission-pillar investor">
+        <span class="pillar-tag">// INVESTOR TRACK</span>
+        <h3>Source and evaluate</h3>
+        <p>Help source and evaluate early-stage companies across pre-seed, seed, and selective early growth.</p>
+        <ul class="pillar-list">
+          <li>Take first meetings with founders</li>
+          <li>Research markets and build competitive maps</li>
+          <li>Run diligence and draft investment notes</li>
+          <li>Move founders from first call to decision quickly</li>
+        </ul>
+      </div>
+      <div class="mission-pillar builder">
+        <span class="pillar-tag">// BUILDER TRACK</span>
+        <h3>Build the venture OS</h3>
+        <p>Help build and improve Path's internal operating system. Productize the workflows of a modern firm.</p>
+        <ul class="pillar-list">
+          <li>AI-assisted deal intake and follow-up workflows</li>
+          <li>CRM hygiene and relationship graphs</li>
+          <li>Diligence templates and market-mapping tools</li>
+          <li>LP reporting workflows and portfolio support systems</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mission-tag">⚡ COMFORT ACROSS FOUNDER CALLS, AI TOOLS, LIGHTWEIGHT AUTOMATIONS, AND INVESTMENT MEMOS</div>
+  </section>
+
+  <!-- REQUIRED SKILLS -->
+  <section class="section section-narrow required-skills">
+    <div class="section-tag">// REQUIRED SKILLS</div>
+    <h2>Ten skills. Bring most of them.</h2>
+    <p class="lead">No degree gates, no resume-shaped boxes. Path is hiring for instinct, judgment, and follow-through.</p>
+
+    <div class="skills-grid">
+      <div class="skill-tile skill-color-1">
+        <span class="skill-icon">◆ EXPERIENCE</span>
+        <h3>3-10 years</h3>
+        <p>Across venture, startups, product, growth, data, finance, consulting, engineering-adjacent roles, or company-building.</p>
+      </div>
+      <div class="skill-tile skill-color-2">
+        <span class="skill-icon">◆ INSTINCT</span>
+        <h3>Early-stage hunger</h3>
+        <p>A real interest in early-stage technology companies and the people building them.</p>
+      </div>
+      <div class="skill-tile skill-color-3">
+        <span class="skill-icon">◆ JUDGMENT</span>
+        <h3>Source &amp; evaluate</h3>
+        <p>Ability to find founders, research markets, and form a defensible point of view fast.</p>
+      </div>
+      <div class="skill-tile skill-color-4">
+        <span class="skill-icon">◆ FLUENCY</span>
+        <h3>Technical comfort</h3>
+        <p>Comfort with AI tools, automation, databases, APIs, no-code / low-code, or lightweight scripting.</p>
+      </div>
+      <div class="skill-tile skill-color-5">
+        <span class="skill-icon">◆ CRAFT</span>
+        <h3>Writing &amp; synthesis</h3>
+        <p>Strong writing. Sharper synthesis. The kind of memos that make a decision easier, not harder.</p>
+      </div>
+      <div class="skill-tile skill-color-6">
+        <span class="skill-icon">◆ TEMPO</span>
+        <h3>Speed &amp; follow-through</h3>
+        <p>Bias toward clarity, decisions, and closing the loop. Founders feel the difference.</p>
+      </div>
+      <div class="skill-tile skill-color-1">
+        <span class="skill-icon">◆ EMPATHY</span>
+        <h3>Founder communication</h3>
+        <p>High-quality comms. Founder empathy. The ability to ask better questions than other investors.</p>
+      </div>
+      <div class="skill-tile skill-color-2">
+        <span class="skill-icon">◆ SYSTEMS</span>
+        <h3>Workflow thinking</h3>
+        <p>You see the loop, not just the task. You like fixing the workflow more than running it again.</p>
+      </div>
+      <div class="skill-tile skill-color-3">
+        <span class="skill-icon">◆ POSTURE</span>
+        <h3>Low ego, high ownership</h3>
+        <p>High curiosity. Real ownership. Comfortable being wrong out loud and updating fast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BONUS XP -->
+  <section class="section section-narrow bonus-xp">
+    <div class="section-tag">// BONUS XP</div>
+    <h2>Extra credit (not required).</h2>
+    <p class="lead">Optional points. Bring any of these and the bar moves up, not down.</p>
+
+    <div class="bonus-grid">
+      <div class="bonus-tile">
+        <span class="bonus-points">+200 XP</span>
+        <span class="bonus-text">You've <strong>built internal tools</strong>, automations, dashboards, or data workflows.</span>
+      </div>
+      <div class="bonus-tile">
+        <span class="bonus-points">+150 XP</span>
+        <span class="bonus-text">You've worked with <strong>Airtable, Notion, Clay, Claude, Retool, Cursor, Lovable, Supabase</strong>, CRMs, or similar.</span>
+      </div>
+      <div class="bonus-tile">
+        <span class="bonus-points">+150 XP</span>
+        <span class="bonus-text">You can <strong>write lightweight code</strong> or are comfortable working with technical teammates.</span>
+      </div>
+      <div class="bonus-tile">
+        <span class="bonus-points">+150 XP</span>
+        <span class="bonus-text">You have a strong <strong>founder / operator network</strong>.</span>
+      </div>
+      <div class="bonus-tile">
+        <span class="bonus-points">+100 XP</span>
+        <span class="bonus-text">You <strong>publish or write</strong> thoughtful content around startups, markets, or technology.</span>
+      </div>
+      <div class="bonus-tile">
+        <span class="bonus-points">+100 XP</span>
+        <span class="bonus-text">You've done <strong>customer discovery, market research, or diligence</strong> in prior roles.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEST OBJECTIVES -->
+  <section class="section section-narrow quest-objectives">
+    <div class="section-tag">// QUEST OBJECTIVES</div>
+    <h2>What success looks like.</h2>
+    <p class="lead">In this role, you will help Path:</p>
+
+    <ul class="objectives-list">
+      <li><span class="obj-check">✓</span><span class="obj-text">Find better companies earlier.</span></li>
+      <li><span class="obj-check">✓</span><span class="obj-text">Respond to founders faster.</span></li>
+      <li><span class="obj-check">✓</span><span class="obj-text">Run cleaner diligence.</span></li>
+      <li><span class="obj-check">✓</span><span class="obj-text">Build stronger market maps.</span></li>
+      <li><span class="obj-check">✓</span><span class="obj-text">Maintain a sharper CRM and relationship graph.</span></li>
+      <li><span class="obj-check">✓</span><span class="obj-text">Improve LP transparency and reporting.</span></li>
+      <li><span class="obj-check">✓</span><span class="obj-text">Productize repeatable workflows.</span></li>
+      <li><span class="obj-check">✓</span><span class="obj-text">Make a small firm operate with the leverage of a much larger platform.</span></li>
+    </ul>
+  </section>
+
+  <!-- REWARDS -->
+  <section class="section section-narrow rewards">
+    <div class="section-tag">// REWARDS</div>
+    <h2>Why join Path.</h2>
+    <p class="lead">Not a high-cash-comp, low-responsibility role. The opposite: <strong>lean compensation, high ownership, high trust, and real upside</strong>.</p>
+
+    <div class="rewards-grid">
+      <div class="reward-card featured">
+        <span class="reward-icon">★ BOSS DROP</span>
+        <h3>Build the firm, not just work at one.</h3>
+        <p>Work directly with the GP. Help shape the operating model. Influence investment decisions. Build systems from the ground up. Have a real hand in defining what a forward-deployed venture firm looks like.</p>
+      </div>
+      <div class="reward-card">
+        <span class="reward-icon">◆ OWNERSHIP</span>
+        <h3>Real upside</h3>
+        <p>Modest base. Bonus. Meaningful equity-like upside aligned to fund performance.</p>
+      </div>
+      <div class="reward-card">
+        <span class="reward-icon">◆ TRUST</span>
+        <h3>Direct GP access</h3>
+        <p>Small team, no layers. You're in the room when decisions get made and you carry the work that makes them happen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATION TEASER -->
+  <section class="section section-narrow app-teaser">
+    <div class="teaser-tag">▶ READY?</div>
+    <h2>The application is <span class="highlight">four questions and a video</span>.</h2>
+    <p class="lead">No resume upload. No cover letter. Path wants to know how you actually think — not just where you went to school.</p>
+
+    <div class="quest-preview">
+      <div class="quest-step">
+        <div class="quest-step-num">QUEST 1</div>
+        <h4>Why you?</h4>
+        <p>LinkedIn, projects, the short version of your story.</p>
+      </div>
+      <div class="quest-step">
+        <div class="quest-step-num">QUEST 2</div>
+        <h4>What's exciting?</h4>
+        <p>Areas and companies you're tracking right now, and why.</p>
+      </div>
+      <div class="quest-step">
+        <div class="quest-step-num">QUEST 3</div>
+        <h4>The ideal firm</h4>
+        <p>If you built a venture firm today, what would it look like?</p>
+      </div>
+      <div class="quest-step">
+        <div class="quest-step-num">QUEST 4</div>
+        <h4>Pitch yourself</h4>
+        <p>Two-minute video. Enthusiasm doesn't survive PDF.</p>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startQuest()">BEGIN APPLICATION QUEST ▶</button>
+    <p class="hero-cta-sub">EST. 10 MINUTES · NO RESUME REQUIRED</p>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">DEALQUEST · PHASE 3</div>
+  <p>Path Ventures · Principal / Platform Builder</p>
+  <p>An unofficial continuation of the DealQuest application flow.</p>
+</footer>
+
+<!-- ============================================== -->
+<!-- SECTION B: APPLICATION QUEST OVERLAY           -->
+<!-- ============================================== -->
+<div class="quest-overlay" id="questOverlay">
+
+  <!-- HUD -->
+  <div class="quest-hud">
+    <span class="quest-hud-left" id="questHudStep">QUEST 1 / 4</span>
+    <span class="quest-hud-center">PHASE 3 · APPLICATION</span>
+    <button class="quest-hud-right" onclick="exitQuest()">✕ EXIT</button>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="quest-progress-bar-wrap">
+    <div class="quest-progress-bar" id="questProgressBar"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="quest-content">
+
+    <div class="quest-step-container" id="questStepContainer">
+
+      <!-- Carry-over banner (shown if Phase 1/2 data passed in via URL) -->
+      <div class="carryover-banner" id="carryoverBanner">
+        <span class="carryover-tag">↳ CARRIED FROM PHASE 2</span>
+        <span id="carryoverText">Welcome back, Dolphin.</span>
+      </div>
+
+      <!-- STEP 1: LinkedIn -->
+      <div class="quest-step-card active" data-step="1">
+        <div class="step-counter">QUEST 1 / 4 · IDENTIFY</div>
+        <h2 class="step-prompt">WHO ARE YOU?</h2>
+        <p class="step-helper">
+          Drop your <strong>LinkedIn URL</strong>, then tell us why you. Include any <strong>projects</strong> you're working on right now. Path wants to see what you actually build, not just what you've been hired to do.
+        </p>
+
+        <label for="inputLinkedIn" class="input-meta" style="justify-content:flex-start;margin-bottom:0.5rem;">LINKEDIN URL</label>
+        <input
+          type="url"
+          id="inputLinkedIn"
+          class="quest-input"
+          placeholder="https://linkedin.com/in/your-name"
+          autocomplete="url"
+        />
+        <div class="input-error-msg" id="errLinkedIn">⚠ ENTER A VALID LINKEDIN URL</div>
+
+        <label for="inputWhy" class="input-meta" style="justify-content:flex-start;margin:1.5rem 0 0.5rem;">WHY YOU? · INCLUDE PROJECTS YOU'RE WORKING ON</label>
+        <textarea
+          id="inputWhy"
+          class="quest-textarea"
+          placeholder="The short version of why you're the right Principal / Platform Builder for Path. What you've shipped, where your edge is, and what you're working on right now."
+          maxlength="2000"
+        ></textarea>
+        <div class="input-meta">
+          <span id="meterWhy">0 / 2000</span>
+          <span>RECOMMENDED: 300-700 CHARS</span>
+        </div>
+        <div class="input-error-msg" id="errWhy">⚠ TELL US WHY YOU. AT LEAST A FEW SENTENCES.</div>
+
+        <div class="quest-button-row">
+          <button class="btn-back" disabled>◀ BACK</button>
+          <button class="btn-next" onclick="nextStep(1)">NEXT ▶</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Investment areas -->
+      <div class="quest-step-card" data-step="2">
+        <div class="step-counter">QUEST 2 / 4 · CONVICTION</div>
+        <h2 class="step-prompt">WHAT'S EXCITING RIGHT NOW?</h2>
+        <p class="step-helper">
+          The <strong>investment areas and companies</strong> you're paying attention to right now, <strong>and why</strong>. Specific is better than broad. Be opinionated.
+        </p>
+
+        <textarea
+          id="inputAreas"
+          class="quest-textarea"
+          placeholder="Areas you're tracking, theses you're forming, companies you'd back today, and the reasoning behind each. If you've reached out to founders or written about any of this, link it."
+          maxlength="2500"
+        ></textarea>
+        <div class="input-meta">
+          <span id="meterAreas">0 / 2500</span>
+          <span>RECOMMENDED: 400-900 CHARS</span>
+        </div>
+        <div class="input-error-msg" id="errAreas">⚠ SHARE A FEW AREAS OR COMPANIES.</div>
+
+        <div class="quest-button-row">
+          <button class="btn-back" onclick="prevStep(2)">◀ BACK</button>
+          <button class="btn-next" onclick="nextStep(2)">NEXT ▶</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Ideal firm -->
+      <div class="quest-step-card" data-step="3">
+        <div class="step-counter">QUEST 3 / 4 · VISION</div>
+        <h2 class="step-prompt">THE IDEAL VENTURE FIRM, BUILT TODAY</h2>
+        <p class="step-helper">
+          If you were building a venture firm <strong>from scratch right now</strong>, what would it look like? Stage focus, team shape, ops model, founder experience, LP relationship, the systems under the hood. Be specific. Be honest. There's no right answer.
+        </p>
+
+        <textarea
+          id="inputFirm"
+          class="quest-textarea"
+          placeholder="Your blueprint for the firm you'd build today. What's table stakes vs. table-flipping. What founders would feel that they don't feel with most firms. How the firm operates internally."
+          maxlength="3000"
+        ></textarea>
+        <div class="input-meta">
+          <span id="meterFirm">0 / 3000</span>
+          <span>RECOMMENDED: 500-1200 CHARS</span>
+        </div>
+        <div class="input-error-msg" id="errFirm">⚠ SKETCH OUT YOUR FIRM. EVEN A FEW PARAGRAPHS.</div>
+
+        <div class="quest-button-row">
+          <button class="btn-back" onclick="prevStep(3)">◀ BACK</button>
+          <button class="btn-next" onclick="nextStep(3)">NEXT ▶</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Video -->
+      <div class="quest-step-card" data-step="4">
+        <div class="step-counter">QUEST 4 / 4 · PITCH</div>
+        <h2 class="step-prompt">THE 2-MINUTE PITCH</h2>
+        <p class="step-helper">
+          Drop a <strong>link to a video pitch (max 2 min)</strong>. Loom, YouTube, Vimeo, anything Path can open in a browser. Enthusiasm doesn't survive PDF. <strong>Be yourself, on camera, fast.</strong>
+        </p>
+
+        <label for="inputVideo" class="input-meta" style="justify-content:flex-start;margin-bottom:0.5rem;">VIDEO URL</label>
+        <input
+          type="url"
+          id="inputVideo"
+          class="quest-input"
+          placeholder="https://www.loom.com/share/..."
+          autocomplete="url"
+        />
+        <div class="input-error-msg" id="errVideo">⚠ DROP A VALID VIDEO URL (LOOM, YOUTUBE, VIMEO, ETC.)</div>
+
+        <label for="inputEmail" class="input-meta" style="justify-content:flex-start;margin:1.5rem 0 0.5rem;">EMAIL (SO PATH CAN REACH YOU)</label>
+        <input
+          type="email"
+          id="inputEmail"
+          class="quest-input"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+        <div class="input-error-msg" id="errEmail">⚠ ENTER A VALID EMAIL.</div>
+
+        <div class="quest-button-row">
+          <button class="btn-back" onclick="prevStep(4)">◀ BACK</button>
+          <button class="btn-submit" onclick="submitQuest()">⚡ SUBMIT APPLICATION ⚡</button>
+        </div>
+        <p class="key-hint">CHECK YOUR ANSWERS BEFORE SUBMITTING</p>
+      </div>
+
+    </div>
+
+    <!-- COMPLETE SCREEN -->
+    <div class="quest-complete" id="questComplete">
+      <div class="confetti-wrap" id="confettiWrap"></div>
+
+      <div class="complete-badge">✦ APPLICATION COMPLETE ✦</div>
+      <h2 class="complete-title">QUEST<br>CLEARED!</h2>
+      <p class="complete-sub">
+        Your application is locked in. Below is the score card Path would receive. <strong>Review it, copy it, send it.</strong>
+      </p>
+
+      <div class="scorecard">
+        <div class="scorecard-title">▼ APPLICATION SCORE CARD ▼</div>
+        <div class="scorecard-item">
+          <div class="scorecard-label">LINKEDIN</div>
+          <div class="scorecard-value" id="reviewLinkedIn"></div>
+        </div>
+        <div class="scorecard-item">
+          <div class="scorecard-label">WHY YOU + PROJECTS</div>
+          <div class="scorecard-value" id="reviewWhy"></div>
+        </div>
+        <div class="scorecard-item">
+          <div class="scorecard-label">INVESTMENT AREAS &amp; COMPANIES</div>
+          <div class="scorecard-value" id="reviewAreas"></div>
+        </div>
+        <div class="scorecard-item">
+          <div class="scorecard-label">IDEAL VENTURE FIRM</div>
+          <div class="scorecard-value" id="reviewFirm"></div>
+        </div>
+        <div class="scorecard-item">
+          <div class="scorecard-label">VIDEO PITCH</div>
+          <div class="scorecard-value" id="reviewVideo"></div>
+        </div>
+        <div class="scorecard-item">
+          <div class="scorecard-label">EMAIL</div>
+          <div class="scorecard-value" id="reviewEmail"></div>
+        </div>
+      </div>
+
+      <div class="demo-note" id="demoNote">
+        ⚠ READY TO SEND · OPENS YOUR MAIL CLIENT WITH JOBS@PATH.VC PRE-FILLED
+      </div>
+
+      <div class="complete-actions">
+        <a href="#" class="btn-primary" id="btnSendEmail" onclick="return sendApplicationEmail(event)">✉ SEND VIA EMAIL</a>
+        <button class="btn-restart" onclick="copyApplication()" id="btnCopy">◈ COPY INSTEAD</button>
+        <button class="btn-restart" onclick="restartQuest()">↺ RESTART</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- SCRIPT                                         -->
+<!-- ============================================== -->
+<script>
+  // =============================
+  // CONFIG · edit these to wire to live infra
+  // =============================
+  const CONFIG = {
+    // Where applications get sent. The default uses the user's mail client
+    // via mailto: — zero backend required. To switch to a real endpoint
+    // (Resend, Formspree, Attio webhook, etc.), set submitEndpoint to a URL
+    // and the form will POST JSON to it on submit.
+    emailTo:        'jobs@path.vc',
+    emailSubject:   'Path Ventures Principal Application',
+    submitEndpoint: null  // e.g. 'https://api.example.com/applications'
+  };
+
+  // =============================
+  // STATE
+  // =============================
+  const state = {
+    step: 1,
+    totalSteps: 4,
+    answers: {
+      linkedin: '',
+      why: '',
+      areas: '',
+      firm: '',
+      video: '',
+      email: ''
+    },
+    audioCtx: null,
+    carry: {
+      linkedin: null,
+      score: null,
+      archetype: null
+    }
+  };
+
+  // =============================
+  // AUDIO (web audio, retro tones)
+  // =============================
+  function getAudioCtx() {
+    if (!state.audioCtx) {
+      try { state.audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) { return null; }
+    }
+    return state.audioCtx;
+  }
+
+  function tone(freqs, type = 'square', vol = 0.05, dur = 0.3) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = type;
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    freqs.forEach(([f, t]) => osc.frequency.setValueAtTime(f, ctx.currentTime + t));
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + dur);
+  }
+
+  function sound(name) {
+    try {
+      if (name === 'next')   tone([[440, 0], [660, 0.08]], 'square', 0.05, 0.25);
+      if (name === 'back')   tone([[440, 0], [330, 0.08]], 'square', 0.04, 0.2);
+      if (name === 'error')  tone([[220, 0], [165, 0.1]], 'square', 0.05, 0.25);
+      if (name === 'enter')  tone([[523, 0], [784, 0.08]], 'square', 0.06, 0.3);
+      if (name === 'victory') {
+        tone([[523, 0], [659, 0.12], [784, 0.24], [1047, 0.38], [1319, 0.52], [1047, 0.70], [1319, 0.85]], 'square', 0.07, 1.1);
+      }
+    } catch (e) { /* no-op */ }
+  }
+
+  // =============================
+  // QUEST FLOW
+  // =============================
+  function startQuest() {
+    document.getElementById('questOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    sound('enter');
+    showStep(state.step);
+    setTimeout(() => {
+      const first = document.querySelector('.quest-step-card.active input, .quest-step-card.active textarea');
+      if (first) first.focus();
+    }, 100);
+  }
+
+  function exitQuest() {
+    document.getElementById('questOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+    sound('back');
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.quest-step-card').forEach(el => {
+      el.classList.toggle('active', parseInt(el.dataset.step) === n);
+    });
+    document.getElementById('questHudStep').textContent = `QUEST ${n} / ${state.totalSteps}`;
+    const pct = ((n - 1) / state.totalSteps) * 100;
+    document.getElementById('questProgressBar').style.width = pct + '%';
+    state.step = n;
+
+    // Hide complete screen
+    document.getElementById('questComplete').classList.remove('active');
+    document.getElementById('questStepContainer').style.display = '';
+  }
+
+  function nextStep(from) {
+    if (!validateStep(from)) {
+      sound('error');
+      return;
+    }
+    captureStep(from);
+    sound('next');
+    showStep(from + 1);
+    setTimeout(() => {
+      const first = document.querySelector('.quest-step-card.active input, .quest-step-card.active textarea');
+      if (first) first.focus();
+    }, 50);
+  }
+
+  function prevStep(from) {
+    captureStep(from);
+    sound('back');
+    showStep(from - 1);
+  }
+
+  // =============================
+  // VALIDATION
+  // =============================
+  function isValidLinkedIn(url) {
+    return /^https?:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9_\-%]+\/?/i.test(url);
+  }
+
+  function isValidUrl(url) {
+    try { new URL(url); return /^https?:/i.test(url); } catch (e) { return false; }
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function showFieldError(inputId, msgId) {
+    document.getElementById(inputId).classList.add('input-error');
+    document.getElementById(msgId).classList.add('visible');
+  }
+  function clearFieldError(inputId, msgId) {
+    document.getElementById(inputId).classList.remove('input-error');
+    document.getElementById(msgId).classList.remove('visible');
+  }
+
+  function validateStep(n) {
+    let ok = true;
+    if (n === 1) {
+      const li = document.getElementById('inputLinkedIn').value.trim();
+      const why = document.getElementById('inputWhy').value.trim();
+      if (!isValidLinkedIn(li)) { showFieldError('inputLinkedIn', 'errLinkedIn'); ok = false; }
+      else clearFieldError('inputLinkedIn', 'errLinkedIn');
+      if (why.length < 40) { showFieldError('inputWhy', 'errWhy'); ok = false; }
+      else clearFieldError('inputWhy', 'errWhy');
+    } else if (n === 2) {
+      const v = document.getElementById('inputAreas').value.trim();
+      if (v.length < 40) { showFieldError('inputAreas', 'errAreas'); ok = false; }
+      else clearFieldError('inputAreas', 'errAreas');
+    } else if (n === 3) {
+      const v = document.getElementById('inputFirm').value.trim();
+      if (v.length < 60) { showFieldError('inputFirm', 'errFirm'); ok = false; }
+      else clearFieldError('inputFirm', 'errFirm');
+    } else if (n === 4) {
+      const vid = document.getElementById('inputVideo').value.trim();
+      const email = document.getElementById('inputEmail').value.trim();
+      if (!isValidUrl(vid)) { showFieldError('inputVideo', 'errVideo'); ok = false; }
+      else clearFieldError('inputVideo', 'errVideo');
+      if (!isValidEmail(email)) { showFieldError('inputEmail', 'errEmail'); ok = false; }
+      else clearFieldError('inputEmail', 'errEmail');
+    }
+    return ok;
+  }
+
+  function captureStep(n) {
+    if (n === 1) {
+      state.answers.linkedin = document.getElementById('inputLinkedIn').value.trim();
+      state.answers.why      = document.getElementById('inputWhy').value.trim();
+    } else if (n === 2) {
+      state.answers.areas    = document.getElementById('inputAreas').value.trim();
+    } else if (n === 3) {
+      state.answers.firm     = document.getElementById('inputFirm').value.trim();
+    } else if (n === 4) {
+      state.answers.video    = document.getElementById('inputVideo').value.trim();
+      state.answers.email    = document.getElementById('inputEmail').value.trim();
+    }
+  }
+
+  // =============================
+  // CHARACTER COUNTERS
+  // =============================
+  function bindMeter(inputId, meterId, max) {
+    const input = document.getElementById(inputId);
+    const meter = document.getElementById(meterId);
+    if (!input || !meter) return;
+    const update = () => { meter.textContent = `${input.value.length} / ${max}`; };
+    input.addEventListener('input', update);
+    update();
+  }
+
+  // =============================
+  // SUBMIT + COMPLETE
+  // =============================
+  function submitQuest() {
+    if (!validateStep(4)) { sound('error'); return; }
+    captureStep(4);
+
+    // If a real endpoint is configured, POST in the background. UX
+    // continues either way — the score card + email/copy actions
+    // are the durable record.
+    if (CONFIG.submitEndpoint) {
+      postToEndpoint().then(ok => {
+        const note = document.getElementById('demoNote');
+        if (!note) return;
+        note.innerHTML = ok
+          ? '✓ APPLICATION SUBMITTED · COPY BELOW SAVED FOR YOUR RECORDS'
+          : '⚠ AUTO-SUBMIT FAILED · USE SEND OR COPY BELOW AS BACKUP';
+      });
+    }
+
+    // Render scorecard
+    document.getElementById('reviewLinkedIn').innerHTML = state.answers.linkedin
+      ? `<a href="${escAttr(state.answers.linkedin)}" target="_blank" rel="noopener">${escHtml(state.answers.linkedin)}</a>`
+      : '—';
+    document.getElementById('reviewWhy').textContent   = state.answers.why   || '—';
+    document.getElementById('reviewAreas').textContent = state.answers.areas || '—';
+    document.getElementById('reviewFirm').textContent  = state.answers.firm  || '—';
+    document.getElementById('reviewVideo').innerHTML   = state.answers.video
+      ? `<a href="${escAttr(state.answers.video)}" target="_blank" rel="noopener">${escHtml(state.answers.video)}</a>`
+      : '—';
+    document.getElementById('reviewEmail').textContent = state.answers.email || '—';
+
+    // Show complete state
+    document.getElementById('questStepContainer').style.display = 'none';
+    document.getElementById('questComplete').classList.add('active');
+    document.getElementById('questProgressBar').style.width = '100%';
+    document.getElementById('questHudStep').textContent = 'COMPLETE';
+
+    spawnConfetti();
+    sound('victory');
+
+    // Scroll the overlay to top so users see the title first
+    document.getElementById('questOverlay').scrollTop = 0;
+  }
+
+  function restartQuest() {
+    state.step = 1;
+    state.answers = { linkedin: '', why: '', areas: '', firm: '', video: '', email: '' };
+    ['inputLinkedIn','inputWhy','inputAreas','inputFirm','inputVideo','inputEmail'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    ['errLinkedIn','errWhy','errAreas','errFirm','errVideo','errEmail'].forEach(id => {
+      document.getElementById(id).classList.remove('visible');
+    });
+    document.querySelectorAll('.quest-input, .quest-textarea').forEach(el => el.classList.remove('input-error'));
+    bindAllMeters();
+    showStep(1);
+    document.getElementById('questOverlay').scrollTop = 0;
+  }
+
+  function buildApplicationText() {
+    return [
+      'PATH VENTURES // PRINCIPAL / PLATFORM BUILDER APPLICATION',
+      '',
+      `LinkedIn: ${state.answers.linkedin}`,
+      `Email:    ${state.answers.email}`,
+      `Video:    ${state.answers.video}`,
+      '',
+      '// 1. WHY YOU + PROJECTS',
+      state.answers.why,
+      '',
+      '// 2. INVESTMENT AREAS & COMPANIES',
+      state.answers.areas,
+      '',
+      '// 3. THE IDEAL VENTURE FIRM, BUILT TODAY',
+      state.answers.firm,
+      '',
+      '// Submitted via DealQuest Phase 3'
+    ].join('\n');
+  }
+
+  function sendApplicationEmail(e) {
+    if (e) e.preventDefault();
+    const subject = `${CONFIG.emailSubject} — ${state.answers.linkedin || state.answers.email || 'New'}`;
+    const body = buildApplicationText();
+    const href = `mailto:${CONFIG.emailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // Some email clients truncate very long mailto bodies. Detect that and
+    // surface a friendly nudge so the user copies instead.
+    if (href.length > 7500) {
+      copyApplication();
+      const note = document.getElementById('demoNote');
+      if (note) note.innerHTML = '⚠ APPLICATION TOO LONG FOR DIRECT EMAIL · COPIED TO CLIPBOARD INSTEAD';
+      return false;
+    }
+
+    window.location.href = href;
+    const btn = document.getElementById('btnSendEmail');
+    if (btn) {
+      const original = btn.innerHTML;
+      btn.innerHTML = '✓ MAIL CLIENT OPENED';
+      setTimeout(() => { btn.innerHTML = original; }, 2200);
+    }
+    return false;
+  }
+
+  async function postToEndpoint() {
+    try {
+      const res = await fetch(CONFIG.submitEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'dealquest-phase-3',
+          submitted_at: new Date().toISOString(),
+          linkedin: state.answers.linkedin,
+          email: state.answers.email,
+          video_url: state.answers.video,
+          why: state.answers.why,
+          investment_areas: state.answers.areas,
+          ideal_firm: state.answers.firm,
+          carry: state.carry
+        })
+      });
+      return res.ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copyApplication() {
+    const text = buildApplicationText();
+
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('btnCopy');
+      const original = btn.innerHTML;
+      btn.innerHTML = '✓ COPIED';
+      btn.style.background = 'var(--neon-blue)';
+      setTimeout(() => {
+        btn.innerHTML = original;
+        btn.style.background = '';
+      }, 1800);
+    }).catch(() => {
+      alert('Copy failed. Select and copy the score card above manually.');
+    });
+  }
+
+  // =============================
+  // CONFETTI
+  // =============================
+  function spawnConfetti() {
+    const wrap = document.getElementById('confettiWrap');
+    wrap.innerHTML = '';
+    const colors = ['#39FF14', '#FF2D95', '#00D4FF', '#FFE600', '#BF40FF', '#FF6B2B'];
+    const animations = ['confetti-rise-1', 'confetti-rise-2', 'confetti-rise-3'];
+    for (let i = 0; i < 24; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.bottom = (Math.random() * 30) + '%';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      const anim = animations[Math.floor(Math.random() * animations.length)];
+      const dur = (1 + Math.random() * 0.8).toFixed(2);
+      const delay = (Math.random() * 0.6).toFixed(2);
+      el.style.animation = `${anim} ${dur}s ${delay}s ease-out infinite`;
+      wrap.appendChild(el);
+    }
+  }
+
+  // =============================
+  // URL PARAM CARRY-OVER
+  // =============================
+  function readQueryParams() {
+    const p = new URLSearchParams(window.location.search);
+    state.carry.linkedin  = p.get('linkedin');
+    state.carry.score     = p.get('score');
+    state.carry.archetype = p.get('archetype');
+
+    if (state.carry.linkedin) {
+      document.getElementById('inputLinkedIn').value = state.carry.linkedin;
+    }
+
+    if (state.carry.linkedin || state.carry.score || state.carry.archetype) {
+      const banner = document.getElementById('carryoverBanner');
+      const text = document.getElementById('carryoverText');
+      const bits = [];
+      if (state.carry.archetype) bits.push(`Archetype: <strong>${escHtml(state.carry.archetype.toUpperCase())}</strong>`);
+      if (state.carry.score)     bits.push(`Phase 1 score: <strong>${escHtml(state.carry.score)}</strong>`);
+      if (state.carry.linkedin)  bits.push(`LinkedIn pre-filled`);
+      text.innerHTML = bits.join(' · ');
+      banner.classList.add('visible');
+    }
+
+    // Embed mode: hide host chrome, auto-launch the quest. Designed for iframe use.
+    const embed = p.get('embed') === 'true' || p.get('embed') === '1';
+    if (embed) {
+      document.body.classList.add('embed-mode');
+    }
+
+    // Auto-start the quest if ?apply=true, ?start=true, or ?embed=true
+    if (embed || p.get('apply') === 'true' || p.get('start') === 'true') {
+      setTimeout(startQuest, 200);
+    }
+  }
+
+  // =============================
+  // KEY HANDLERS
+  // =============================
+  document.addEventListener('keydown', (e) => {
+    const overlayActive = document.getElementById('questOverlay').classList.contains('active');
+    if (!overlayActive) return;
+    if (e.key === 'Escape') exitQuest();
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      const submitBtn = document.querySelector('.quest-step-card.active .btn-submit');
+      const nextBtn = document.querySelector('.quest-step-card.active .btn-next');
+      if (submitBtn) submitBtn.click();
+      else if (nextBtn) nextBtn.click();
+    }
+  });
+
+  // =============================
+  // ESCAPE HELPERS
+  // =============================
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function escAttr(s) {
+    return escHtml(s);
+  }
+
+  // =============================
+  // INIT
+  // =============================
+  function bindAllMeters() {
+    bindMeter('inputWhy',   'meterWhy',   2000);
+    bindMeter('inputAreas', 'meterAreas', 2500);
+    bindMeter('inputFirm',  'meterFirm',  3000);
+  }
+
+  bindAllMeters();
+  readQueryParams();
+</script>
+
+</body>
+</html>
